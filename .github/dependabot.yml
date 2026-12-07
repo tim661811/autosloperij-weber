@@ -6,9 +6,30 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
-  # Keeps the SHA-pinned GitHub Actions in deploy.yml bumped safely.
+    # Minor and patch bumps arrive as one weekly pull request (and security fixes as one
+    # pull request) that dependabot-auto-merge.yml merges once "Build and test" passes.
+    # Majors still come one per dependency, for a manual review.
+    groups:
+      npm-minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      # TypeScript is only used by `astro check`, and @astrojs/check 0.9.12 accepts
+      # typescript ^5.0.0 || ^6.0.0. Drop this once it supports TypeScript 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+  # Keeps the SHA-pinned GitHub Actions in the workflows bumped safely.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      actions-minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]

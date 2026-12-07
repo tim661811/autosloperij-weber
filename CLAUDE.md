@@ -9,6 +9,7 @@ Every push to `main` triggers the GitHub Pages deploy workflow and rebuilds the 
 - Work on a feature branch, never directly on `main`.
 - Merge and push to `main` only when the change is meant to go live.
 - Dev-only changes (tooling, docs, tests) still trigger a rebuild when they land on `main`, so batch them with content changes where possible.
+- Dependabot minor and patch pull requests merge themselves once the `Build and test` check passes (`dependabot-auto-merge.yml`, plus a ruleset on `main` that requires the check; admins bypass it, so a direct push still works). Those merges go through `GITHUB_TOKEN` and therefore do not start the deploy: the bumped dependencies go live with the next push to `main`. Majors wait for a manual review.
 
 ## Commands
 
