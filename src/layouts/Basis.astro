@@ -18,6 +18,7 @@ import Icoon from '../components/Icoon.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { pad } from '../lib/pad';
+import { bedrijfsId } from '../lib/structuredData';
 
 interface Props {
   titel: string;
@@ -49,6 +50,7 @@ const ogAfbeeldingUrl = new URL(ogAfbeelding.src, site).href;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': ['AutoWrecker', 'AutoPartsStore'],
+  '@id': bedrijfsId(site),
   name: bedrijf.naam,
   alternateName: bedrijf.korteNaam,
   telephone: bedrijf.telefoon.e164,

@@ -1,21 +1,36 @@
 ---
 import { pad } from '../lib/pad';
+import { absoluteUrl } from '../lib/structuredData';
 
 interface Props {
   breadcrumbLabel: string;
+  huidigPad: string;
   titel: string;
   intro: string;
 }
 
-const { breadcrumbLabel, titel, intro } = Astro.props;
+const { breadcrumbLabel, huidigPad, titel, intro } = Astro.props;
+const homeLabel = 'Home';
+
+// Built here, next to the visible breadcrumb, so the two cannot drift apart: Google only
+// trusts breadcrumb markup that matches what the page shows.
+const kruimelpad = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: homeLabel, item: absoluteUrl('/', Astro.site) },
+    { '@type': 'ListItem', position: 2, name: breadcrumbLabel, item: absoluteUrl(huidigPad, Astro.site) },
+  ],
+};
 ---
 
 <section class="page-header" aria-labelledby="page-title">
   <div class="wrap">
     <p class="breadcrumb">
-      <a href={pad('/')}>Home</a><span class="breadcrumb__sep">/</span>{breadcrumbLabel}
+      <a href={pad('/')}>{homeLabel}</a><span class="breadcrumb__sep">/</span>{breadcrumbLabel}
     </p>
     <h1 class="page-header__title" id="page-title">{titel}</h1>
     <p class="page-header__intro">{intro}</p>
   </div>
+  <script type="application/ld+json" set:html={JSON.stringify(kruimelpad)} />
 </section>

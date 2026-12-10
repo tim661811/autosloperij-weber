@@ -1,5 +1,6 @@
 ---
 titel: "Demontage"
+dienstNaam: "Autodemontage en recycling"
 paginaTitel: "Demontage en recycling — Autosloperij J. Weber, Geldrop"
 metaOmschrijving: "Milieuverantwoorde autodemontage en recycling bij Autosloperij J. Weber in Geldrop. Vloeistoffen en accu's apart afgevoerd, alles volgens de regels."
 volgorde: 3

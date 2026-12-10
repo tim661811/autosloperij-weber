@@ -20,7 +20,12 @@ const { Content } = await render(overOns);
   omschrijving={overOns.data.metaOmschrijving}
   huidigPad="/over-ons/"
 >
-  <PageHeader breadcrumbLabel="Over ons" titel={overOns.data.kop} intro={overOns.data.intro} />
+  <PageHeader
+    breadcrumbLabel="Over ons"
+    huidigPad="/over-ons/"
+    titel={overOns.data.kop}
+    intro={overOns.data.intro}
+  />
 
   <section class="section" aria-labelledby="verhaal-titel">
     <div class="wrap split">

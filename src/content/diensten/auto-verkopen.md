@@ -1,10 +1,11 @@
 ---
 titel: "Auto verkopen"
+dienstNaam: "Inkoop van sloop- en schadeauto's"
 paginaTitel: "Auto verkopen — Autosloperij J. Weber, Geldrop"
 metaOmschrijving: "Uw sloop- of schadeauto verkopen aan Autosloperij J. Weber in Geldrop. Directe afhandeling, RDW-vrijwaringsbewijs ter plekke. Bel 040 285 3261."
 volgorde: 2
 kop: "Uw sloop- of schadeauto verkopen"
-intro: "Een oude, kapotte of total-loss auto van de hand doen? Bij Autosloperij J. Weber regelt u het in één keer: directe afhandeling en het RDW-vrijwaringsbewijs op dezelfde plek. Hierdoor draait u nergens meer voor op."
+intro: "Autosloperij J. Weber in Geldrop koopt sloop-, schade- en total-loss auto's in. U brengt de auto zelf langs of we halen hem op in de omgeving van Eindhoven. U krijgt direct betaald en ter plekke het RDW-vrijwaringsbewijs, zodat u nergens meer voor opdraait."
 kaart:
   titel: "Auto verkopen"
   tekst: "Uw sloop- of schadeauto direct verkocht, inclusief RDW-vrijwaringsbewijs. U weet meteen waar u aan toe bent."

@@ -156,3 +156,112 @@ test('canonical: index wijst naar zichzelf met base-prefix', () => {
     'canonical op de homepage klopt niet'
   );
 });
+
+// Google cuts titles and descriptions off by pixel width, not by character count; 60 and 160
+// characters are the usual proxies for staying inside that width on desktop.
+const MAXIMALE_TITELLENGTE = 60;
+const MAXIMALE_OMSCHRIJVINGSLENGTE = 160;
+
+const BEDRIJFS_ID = 'https://autosloperijweber.nl/#bedrijf';
+
+const CANONIEKE_URLS = {
+  'index.html': 'https://autosloperijweber.nl/',
+  'gebruikte-onderdelen/index.html': 'https://autosloperijweber.nl/gebruikte-onderdelen/',
+  'auto-verkopen/index.html': 'https://autosloperijweber.nl/auto-verkopen/',
+  'demontage/index.html': 'https://autosloperijweber.nl/demontage/',
+  'over-ons/index.html': 'https://autosloperijweber.nl/over-ons/',
+  'contact/index.html': 'https://autosloperijweber.nl/contact/',
+};
+
+const PAGINAS_MET_KRUIMELPAD = [
+  'gebruikte-onderdelen/index.html',
+  'auto-verkopen/index.html',
+  'demontage/index.html',
+  'over-ons/index.html',
+];
+
+function decodeerEntiteiten(tekst) {
+  return tekst
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
+function leesAlleJsonLd(html) {
+  const blokken = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
+  return blokken.map((blok) => JSON.parse(blok[1]));
+}
+
+function zoekJsonLdType(html, type) {
+  return leesAlleJsonLd(html).filter((blok) => blok['@type'] === type);
+}
+
+for (const pagina of PAGINAS) {
+  test(`${pagina}: precies één h1`, () => {
+    const html = leesPagina(pagina);
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+  });
+
+  test(`${pagina}: title past in het zoekresultaat`, () => {
+    const titel = decodeerEntiteiten(leesPagina(pagina).match(/<title>(.*?)<\/title>/s)[1]);
+    assert.ok(titel.length <= MAXIMALE_TITELLENGTE, `title is ${titel.length} tekens: ${titel}`);
+  });
+}
+
+for (const [pagina, verwachteUrl] of Object.entries(CANONIEKE_URLS)) {
+  test(`${pagina}: canonical wijst naar de eigen URL`, () => {
+    const html = leesPagina(pagina);
+    assert.ok(html.includes(`<link rel="canonical" href="${verwachteUrl}"`), `canonical is niet ${verwachteUrl}`);
+  });
+
+  test(`${pagina}: meta description past in het zoekresultaat`, () => {
+    const omschrijving = decodeerEntiteiten(leesPagina(pagina).match(/<meta name="description" content="([^"]*)"/)[1]);
+    assert.ok(
+      omschrijving.length <= MAXIMALE_OMSCHRIJVINGSLENGTE,
+      `description is ${omschrijving.length} tekens: ${omschrijving}`
+    );
+  });
+
+  test(`${pagina}: het bedrijf heeft een vast @id in de JSON-LD`, () => {
+    assert.equal(leesJsonLd(leesPagina(pagina))['@id'], BEDRIJFS_ID);
+  });
+}
+
+test('index.html: de h1 noemt autosloperij en Geldrop', () => {
+  const h1 = leesPagina('index.html').match(/<h1\b[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g, ' ');
+  assert.match(h1, /Autosloperij/);
+  assert.match(h1, /Geldrop/);
+});
+
+for (const dienst of DIENST_PAGINAS) {
+  test(`${dienst.pad}: Service in JSON-LD verwijst naar het bedrijf`, () => {
+    const services = zoekJsonLdType(leesPagina(dienst.pad), 'Service');
+    assert.equal(services.length, 1, 'verwacht precies één Service');
+    const [service] = services;
+    assert.ok(service.name?.trim(), 'Service mist een naam');
+    assert.equal(service.provider?.['@id'], BEDRIJFS_ID);
+    assert.equal(service.url, CANONIEKE_URLS[dienst.pad]);
+  });
+}
+
+for (const pagina of PAGINAS_MET_KRUIMELPAD) {
+  test(`${pagina}: BreadcrumbList komt overeen met het zichtbare kruimelpad`, () => {
+    const html = leesPagina(pagina);
+    const zichtbaarLabel = html
+      .match(/<p class="breadcrumb">(.*?)<\/p>/s)[1]
+      .split('</span>')
+      .at(-1)
+      .trim();
+    const kruimelpaden = zoekJsonLdType(html, 'BreadcrumbList');
+    assert.equal(kruimelpaden.length, 1, 'verwacht precies één BreadcrumbList');
+    assert.deepEqual(
+      kruimelpaden[0].itemListElement.map((element) => [element.position, element.name, element.item]),
+      [
+        [1, 'Home', 'https://autosloperijweber.nl/'],
+        [2, decodeerEntiteiten(zichtbaarLabel), CANONIEKE_URLS[pagina]],
+      ]
+    );
+  });
+}
