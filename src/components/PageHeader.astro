@@ -1,5 +1,6 @@
 ---
 import { pad } from '../lib/pad';
+import { jsonLd } from '../lib/jsonLd';
 import { absoluteUrl } from '../lib/structuredData';
 
 interface Props {
@@ -12,8 +13,8 @@ interface Props {
 const { breadcrumbLabel, huidigPad, titel, intro } = Astro.props;
 const homeLabel = 'Home';
 
-// Built here, next to the visible breadcrumb, so the two cannot drift apart: Google only
-// trusts breadcrumb markup that matches what the page shows.
+// Built here, next to the visible breadcrumb, so the two cannot drift apart: Google's
+// structured data guidelines require markup to describe what the page visibly shows.
 const kruimelpad = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -32,5 +33,5 @@ const kruimelpad = {
     <h1 class="page-header__title" id="page-title">{titel}</h1>
     <p class="page-header__intro">{intro}</p>
   </div>
-  <script type="application/ld+json" set:html={JSON.stringify(kruimelpad)} />
+  <script type="application/ld+json" set:html={jsonLd(kruimelpad)} />
 </section>

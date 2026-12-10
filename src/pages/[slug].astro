@@ -8,6 +8,7 @@ import CtaBlok from '../components/CtaBlok.astro';
 import FotoPlaceholder from '../components/FotoPlaceholder.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Stappen from '../components/Stappen.astro';
+import { jsonLd } from '../lib/jsonLd';
 import { absoluteUrl, bedrijfsId } from '../lib/structuredData';
 import demontageWerkplaats from '../assets/demontage-werkplaats.jpeg';
 import onderdelenLoods from '../assets/onderdelen-loods.jpeg';
@@ -57,7 +58,7 @@ const service = {
     titel={dienst.data.kop}
     intro={dienst.data.intro}
   />
-  <script type="application/ld+json" set:html={JSON.stringify(service)} />
+  <script type="application/ld+json" set:html={jsonLd(service)} />
 
   <Stappen
     eyebrow={dienst.data.stappen.eyebrow}

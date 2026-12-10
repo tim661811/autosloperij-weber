@@ -25,6 +25,8 @@ const diensten = (await getCollection('diensten')).sort(
     <div class="wrap hero__grid">
       <div class="hero__content">
         <h1 class="hero__title" id="hero-title">
+          {/* The space keeps the eyebrow's last word and the title's first word apart for
+              crawlers that read the text without CSS; the flex layout only separates them visually. */}
           <span class="eyebrow">{home.data.hero.eyebrow}</span>{' '}
           {
             home.data.hero.titelRegels.map((regel, index) => (
