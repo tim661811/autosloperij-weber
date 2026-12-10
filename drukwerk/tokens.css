@@ -357,6 +357,70 @@ body.stage {
   letter-spacing: 0.04em;
 }
 
+/* ============================ REVIEW CARD ======================== */
+/* counter card, business-card size: light like the back, the QR code as the
+   large element and the kicker as the one orange moment */
+.card-review {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5cqw;
+  padding: 8cqw;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+.card-review__text {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/* a touch smaller than on the card back: the qualifier has to fit beside the QR code,
+   and the mono font is the system stack, so its width differs per machine */
+.card-review .wm { font-size: 3.1cqw; }
+.card-review__ask { display: flex; flex-direction: column; gap: 1.6cqw; }
+.card-review__ask .kicker { font-size: 2.4cqw; letter-spacing: 0.2em; }
+.card-review__title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 7.2cqw;
+  line-height: 0.95;
+  letter-spacing: 0.004em;
+}
+.card-review__hint {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 3.1cqw;
+  line-height: 1.3;
+  color: var(--color-muted);
+}
+/* 34cqw is about 29 mm on the printed card: a module of roughly 0.6 mm,
+   comfortably above what a phone camera needs at arm's length */
+.card-review__qr {
+  display: block;
+  width: 34cqw;
+  height: 34cqw;
+  border-radius: 1.2cqw;
+}
+
+/* Printing reviewkaart.html gives the print-ready card: 85 × 55 mm with 3 mm
+   bleed on every side, the bleed in the card's own background so a cut that is
+   slightly off leaves no white edge. Scoped to .print-card so the other pieces
+   print as before. */
+@media print {
+  @page { size: 91mm 61mm; margin: 0; }
+  body.print-card {
+    display: block;
+    min-height: 0;
+    padding: 3mm;
+    background: var(--color-bg);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body.print-card .canvas--card { width: 85mm; max-width: none; }
+}
+
 /* ============================ HOURS STRIP ======================== */
 .strip {
   position: relative;

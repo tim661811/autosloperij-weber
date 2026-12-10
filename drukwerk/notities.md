@@ -13,6 +13,8 @@ kleuren, typografie en wordmerk overgenomen uit `src/styles/global.css`.
 | `visitekaart-achter.html` | Visitekaartje, achterzijde | 85 : 55 |
 | `openingstijden-strip.html` | Losse, vervangbare openingstijden-strip | 6 : 1 |
 | `gevelbord-wit-met-tijden.html` | Alternatief: gevelbord met tijdenband op het paneel | 2,85 : 1 |
+| `reviewkaart.html` | Reviewkaartje voor de balie, enkelzijdig | 85 : 55 |
+| `reviewkaart.pdf` | Drukklare reviewkaart, 91 × 61 mm inclusief afloop | 85 : 55 |
 | `index.html` | Overzicht van alle stukken naast elkaar | — |
 
 ## Fysieke maten
@@ -29,6 +31,25 @@ kleuren, typografie en wordmerk overgenomen uit `src/styles/global.css`.
 - **Openingstijden-strip** — los paneeltje, 6 : 1, onder of naast het
   gevelbord. Bijv. 600 × 100 mm. Bewust apart zodat het goedkoop te vervangen
   is als de tijden wijzigen. Montageschroeven zijn aangegeven.
+- **Reviewkaartje**: visitekaartformaat, enkelzijdig, met dezelfde 3 mm afloop.
+  `reviewkaart.pdf` is drukklaar: de afloop heeft de achtergrondkleur van de
+  kaart, dus een snede die iets verloopt geeft geen witte rand. Thuis printen
+  kan ook, op 100% (niet passend maken). De QR-code is op de kaart ongeveer
+  29 mm breed.
+
+## Reviewlink en QR-code
+
+De QR-code (`review-qr.svg`) opent het reviewformulier van het Google-bedrijfsprofiel:
+`https://search.google.com/local/writereview?placeid=ChIJwfY273Enx0cRH0snRtX-V_w`.
+
+- De Place ID is afgeleid van het feature-ID in de Maps-link van het profiel
+  (`0x47c72771ef36f6c1:0xfc57fed546274b1f`, Knowledge Graph-ID `/g/1tl0wktg`) en op
+  2026-12-10 gecontroleerd: Google Maps opent met die ID "Autosloperij J. Weber".
+- Een klant moet bij Google ingelogd zijn om een review te schrijven; zonder login
+  vraagt de link eerst om in te loggen en gaat daarna naar het formulier.
+- Opnieuw maken, bijvoorbeeld als het profiel ooit verandert:
+  `npx qrcode@1.5.4 -t svg -e M -q 4 -d 1d242bff -l ffffffff -o review-qr.svg "<reviewlink>"`.
+  Druk daarna `reviewkaart.html` opnieuw af naar PDF en scan de code ter controle.
 
 ## Kleurwaarden (zoals gebruikt)
 
