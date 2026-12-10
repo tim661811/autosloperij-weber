@@ -55,7 +55,7 @@ for (const pagina of PAGINAS) {
     assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), 'twitter card ontbreekt');
 
     const structuredData = leesJsonLd(html);
-    assert.deepEqual(structuredData['@type'], ['AutoWrecker', 'AutoPartsStore']);
+    assert.equal(structuredData['@type'], 'AutoPartsStore');
     assert.equal(structuredData.telephone, '+31402853261');
     assert.equal(structuredData.address.postalCode, '5667 KZ');
     // Google Business Profile linkage must be present (sameAs + hasMap).
