@@ -18,6 +18,8 @@ import Icoon from '../components/Icoon.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { pad } from '../lib/pad';
+import { jsonLd } from '../lib/jsonLd';
+import { bedrijfsId } from '../lib/structuredData';
 
 interface Props {
   titel: string;
@@ -48,7 +50,10 @@ const ogAfbeeldingUrl = new URL(ogAfbeelding.src, site).href;
 
 const structuredData = {
   '@context': 'https://schema.org',
-  '@type': ['AutoWrecker', 'AutoPartsStore'],
+  // No wrecker or demolition type next to it: schema.org has none (AutoWrecker answers
+  // 404 Not Found there). The demolition side is told by the Service on each service page.
+  '@type': 'AutoPartsStore',
+  '@id': bedrijfsId(site),
   name: bedrijf.naam,
   alternateName: bedrijf.korteNaam,
   telephone: bedrijf.telefoon.e164,
@@ -105,7 +110,7 @@ const structuredData = {
     <meta name="twitter:title" content={titel} />
     {omschrijving && <meta name="twitter:description" content={omschrijving} />}
     <meta name="twitter:image" content={ogAfbeeldingUrl} />
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script type="application/ld+json" set:html={jsonLd(structuredData)} />
   </head>
   <body>
     <a class="skip-link" href="#main">Direct naar de inhoud</a>

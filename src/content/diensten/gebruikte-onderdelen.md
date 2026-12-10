@@ -1,5 +1,6 @@
 ---
 titel: "Onderdelen"
+dienstNaam: "Verkoop van gebruikte auto-onderdelen"
 paginaTitel: "Gebruikte auto-onderdelen — Autosloperij J. Weber, Geldrop"
 metaOmschrijving: "Gebruikte auto-onderdelen bij Autosloperij J. Weber in Geldrop: gecontroleerd en direct leverbaar. Bel 040 285 3261 en we checken meteen de voorraad."
 volgorde: 1

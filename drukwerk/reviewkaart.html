@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reviewkaartje voor de balie · Autosloperij J. Weber</title>
+  <link rel="stylesheet" href="tokens.css">
+  <!-- Here and not in tokens.css: an @page rule cannot be scoped to a class, so in the
+       shared stylesheet it would give every other piece this card's paper size too.
+       Printing this page gives the print-ready card, 85 x 55 mm with 3 mm bleed on every
+       side, the bleed in the card's own background so a cut that is slightly off leaves
+       no white edge. -->
+  <style>
+    @media print {
+      @page { size: 91mm 61mm; margin: 0; }
+      body.print-card {
+        display: block;
+        min-height: 0;
+        padding: 3mm;
+        background: var(--color-bg);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body.print-card .canvas--card { width: 85mm; max-width: none; }
+    }
+  </style>
+</head>
+<body class="stage print-card">
+  <div class="canvas canvas--card" role="img"
+       aria-label="Reviewkaartje: Tevreden? Laat een review achter op Google. Scan de code met uw telefoon.">
+    <div class="card-review">
+      <div class="card-review__text">
+        <span class="wm">
+          <span class="wm__mono">JW</span>
+          <span class="wm__text">
+            <span class="wm__name">J.&nbsp;Weber</span>
+            <span class="wm__qual">Autosloperij · Autodemontage</span>
+          </span>
+        </span>
+
+        <div class="card-review__ask">
+          <span class="kicker">Tevreden?</span>
+          <span class="card-review__title">Laat een review achter op Google</span>
+          <span class="card-review__hint">Scan de code met uw telefoon. Dank u wel!</span>
+        </div>
+      </div>
+
+      <img class="card-review__qr" src="review-qr.svg" alt="">
+    </div>
+  </div>
+</body>
+</html>

@@ -8,6 +8,8 @@ import CtaBlok from '../components/CtaBlok.astro';
 import FotoPlaceholder from '../components/FotoPlaceholder.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Stappen from '../components/Stappen.astro';
+import { jsonLd } from '../lib/jsonLd';
+import { absoluteUrl, bedrijfsId } from '../lib/structuredData';
 import demontageWerkplaats from '../assets/demontage-werkplaats.jpeg';
 import onderdelenLoods from '../assets/onderdelen-loods.jpeg';
 import ophaalwagen from '../assets/ophaalwagen.jpeg';
@@ -34,6 +36,15 @@ const { Content } = await render(dienst);
 const heeftTekst = (dienst.body ?? '').trim().length > 0;
 const huidigPad = `/${dienst.id}/`;
 const dienstFoto = dienstFotos[dienst.id];
+
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: dienst.data.dienstNaam,
+  description: dienst.data.metaOmschrijving,
+  url: absoluteUrl(huidigPad, Astro.site),
+  provider: { '@id': bedrijfsId(Astro.site) },
+};
 ---
 
 <Basis
@@ -41,7 +52,13 @@ const dienstFoto = dienstFotos[dienst.id];
   omschrijving={dienst.data.metaOmschrijving}
   huidigPad={huidigPad}
 >
-  <PageHeader breadcrumbLabel={dienst.data.titel} titel={dienst.data.kop} intro={dienst.data.intro} />
+  <PageHeader
+    breadcrumbLabel={dienst.data.titel}
+    huidigPad={huidigPad}
+    titel={dienst.data.kop}
+    intro={dienst.data.intro}
+  />
+  <script type="application/ld+json" set:html={jsonLd(service)} />
 
   <Stappen
     eyebrow={dienst.data.stappen.eyebrow}

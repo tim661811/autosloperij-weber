@@ -13,14 +13,20 @@ if (!overOns) {
   throw new Error('Contentbestand src/content/paginas/over-ons.md ontbreekt.');
 }
 const { Content } = await render(overOns);
+const huidigPad = '/over-ons/';
 ---
 
 <Basis
   titel={overOns.data.paginaTitel}
   omschrijving={overOns.data.metaOmschrijving}
-  huidigPad="/over-ons/"
+  huidigPad={huidigPad}
 >
-  <PageHeader breadcrumbLabel="Over ons" titel={overOns.data.kop} intro={overOns.data.intro} />
+  <PageHeader
+    breadcrumbLabel="Over ons"
+    huidigPad={huidigPad}
+    titel={overOns.data.kop}
+    intro={overOns.data.intro}
+  />
 
   <section class="section" aria-labelledby="verhaal-titel">
     <div class="wrap split">

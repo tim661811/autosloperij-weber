@@ -1,5 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 // label and meta describe the placeholder treatment; slots that already carry a
 // real photo only need ariaLabel (used as the alt text).
@@ -14,8 +15,9 @@ const diensten = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/diensten' }),
   schema: z.object({
     titel: z.string(),
-    paginaTitel: z.string(),
-    metaOmschrijving: z.string().max(180),
+    dienstNaam: z.string(),
+    paginaTitel: z.string().max(60),
+    metaOmschrijving: z.string().max(160),
     volgorde: z.number().int(),
     kop: z.string(),
     intro: z.string(),
@@ -46,8 +48,8 @@ const diensten = defineCollection({
 const paginaHome = defineCollection({
   loader: glob({ pattern: 'home.md', base: './src/content/paginas' }),
   schema: z.object({
-    paginaTitel: z.string(),
-    metaOmschrijving: z.string().max(180),
+    paginaTitel: z.string().max(60),
+    metaOmschrijving: z.string().max(160),
     hero: z.object({
       eyebrow: z.string(),
       titelRegels: z.array(z.string()).min(1),
@@ -68,8 +70,8 @@ const paginaHome = defineCollection({
 const paginaOverOns = defineCollection({
   loader: glob({ pattern: 'over-ons.md', base: './src/content/paginas' }),
   schema: z.object({
-    paginaTitel: z.string(),
-    metaOmschrijving: z.string().max(180),
+    paginaTitel: z.string().max(60),
+    metaOmschrijving: z.string().max(160),
     kop: z.string(),
     intro: z.string(),
     fotoEntree: fotoSchema,
