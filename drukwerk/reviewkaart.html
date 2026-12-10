@@ -5,6 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reviewkaartje voor de balie · Autosloperij J. Weber</title>
   <link rel="stylesheet" href="tokens.css">
+  <!-- Here and not in tokens.css: an @page rule cannot be scoped to a class, so in the
+       shared stylesheet it would give every other piece this card's paper size too.
+       Printing this page gives the print-ready card, 85 x 55 mm with 3 mm bleed on every
+       side, the bleed in the card's own background so a cut that is slightly off leaves
+       no white edge. -->
+  <style>
+    @media print {
+      @page { size: 91mm 61mm; margin: 0; }
+      body.print-card {
+        display: block;
+        min-height: 0;
+        padding: 3mm;
+        background: var(--color-bg);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body.print-card .canvas--card { width: 85mm; max-width: none; }
+    }
+  </style>
 </head>
 <body class="stage print-card">
   <div class="canvas canvas--card" role="img"

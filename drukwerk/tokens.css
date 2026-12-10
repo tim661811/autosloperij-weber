@@ -404,23 +404,6 @@ body.stage {
   border-radius: 1.2cqw;
 }
 
-/* Printing reviewkaart.html gives the print-ready card: 85 × 55 mm with 3 mm
-   bleed on every side, the bleed in the card's own background so a cut that is
-   slightly off leaves no white edge. Scoped to .print-card so the other pieces
-   print as before. */
-@media print {
-  @page { size: 91mm 61mm; margin: 0; }
-  body.print-card {
-    display: block;
-    min-height: 0;
-    padding: 3mm;
-    background: var(--color-bg);
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  body.print-card .canvas--card { width: 85mm; max-width: none; }
-}
-
 /* ============================ HOURS STRIP ======================== */
 .strip {
   position: relative;
