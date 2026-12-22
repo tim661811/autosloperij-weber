@@ -4,7 +4,7 @@ name: Dependabot auto-merge
 # repositories by default since 2026-12-02, so every pull request got a startup failure.
 # A Dependabot run on pull_request starts with a read-only GITHUB_TOKEN; the permissions
 # block below raises it, as in GitHub's own auto-merge example. For anyone else's pull
-# request the job is skipped by its if.
+# request the job is skipped by its if, which also keeps it from running in a fork.
 on: pull_request
 
 permissions:
@@ -15,7 +15,7 @@ jobs:
   auto-merge:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'tim661811/autosloperij-weber'
     steps:
       - name: Fetch Dependabot metadata
         id: metadata
