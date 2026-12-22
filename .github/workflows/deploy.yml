@@ -5,10 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Only the deploy job gets pages and id-token. The build job runs npm install, including
+# the install scripts of dependencies, and needs nothing beyond reading the repository.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   # Gate: the dist-invariant suite (tel: links, zero client JS, JSON-LD, sitemap,
@@ -31,6 +31,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
